@@ -48,6 +48,11 @@ export const versions: Version[] = [
         name: '1.1.4',
         path: '1-1-4'
     },
+    {
+        id: 8,
+        name: '1.1.5',
+        path: '1-1-5'
+    },
 ]
 
 

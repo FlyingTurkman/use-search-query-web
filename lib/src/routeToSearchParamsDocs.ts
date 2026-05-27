@@ -9,7 +9,7 @@ export const routeToSearchParamsDocs = [
         component: RouteToSearchParamsV2
     },
     {
-        versionId: [3, 4, 5, 6, 7],
+        versionId: [3, 4, 5, 6, 7, 8],
         component: RouteToSearchParams
     }
 

@@ -13,7 +13,7 @@ import HowToInstall from '@/components/how-to-install/HowToInstall.mdx'
 
 export const howToInstallPagesByVersion = [
     {
-        versionId: [0, 1, 2, 3, 4, 5, 6, 7],
+        versionId: [0, 1, 2, 3, 4, 5, 6, 7, 8],
         component:  HowToInstall
     }
 ]
