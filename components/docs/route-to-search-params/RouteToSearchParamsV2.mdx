@@ -1,0 +1,104 @@
+import { Table, TableHead, TableHeader, TableRow, TableCell, TableBody } from '@/components/ui/table'
+
+# routeToSearchParams
+
+<br/>
+
+
+This function is used to update search params and navigate to a page.
+
+<Table>
+    <TableHeader>
+      <TableRow>
+        <TableHead>Parameter</TableHead>
+        <TableHead>Type</TableHead>
+        <TableHead>Required</TableHead>
+        <TableHead>Description</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      <TableRow>
+        <TableCell className="font-mono">pathname</TableCell>
+        <TableCell className="font-mono">string</TableCell>
+        <TableCell>Yes</TableCell>
+        <TableCell>The base path for navigation. Similar to Next.js usePathname</TableCell>
+      </TableRow>
+      <TableRow>
+        <TableCell className="font-mono">updates</TableCell>
+        <TableCell className="font-mono">{"Record<string, string | number | undefined | null>"}</TableCell>
+        <TableCell>Yes</TableCell>
+        <TableCell>An object containing your query updates. You can update one or multiple fields simultaneously.</TableCell>
+      </TableRow>
+      <TableRow>
+        <TableCell className="font-mono">scroll</TableCell>
+        <TableCell className="font-mono">boolean</TableCell>
+        <TableCell>No</TableCell>
+        <TableCell>Determines if the page should scroll to the top after navigation. Passed to router.replace.</TableCell>
+      </TableRow>
+    </TableBody>
+  </Table>
+
+
+
+<br/>
+
+```tsx
+
+"use client"
+import { useSearchQuery } from 'use-search-query'
+import { usePathname } from 'next/navigation'
+import { useState } from 'react'
+
+
+
+
+export default function Page() {
+
+
+    const pathname = usePathname()
+
+    const { routeToSearchParams } = useSearchQuery()
+
+    const [searchTerm, setSearchTerm] = useState<string>('')
+    const [page, setPage] = useState<number>(1)
+
+    return (
+        <div>
+            <input
+            placeholder="Search a name..."
+            onChange={((e) => {
+                setSearchTerm(e.target.value)
+            })}
+            />
+            <button
+            onClick={routeToPage}
+            >
+                Search
+            </button>
+            <button
+            onClick={() => {
+
+                // Updates a single value without affecting other existing search params. Here, only the page number changes; the searchTerm remains the same.
+                routeToSearchParams(pathname, { page: page - 1 }, true)
+                setPage((prev) => prev - 1)
+            }}
+            >
+                Previous Page
+            </button>
+            <button
+            onClick={() => {
+                // Updates a single value without affecting other existing search params. Here, only the page number changes; the searchTerm remains the same.
+                routeToSearchParams(pathname, { page: page + 1 }, true)
+                setPage((prev) => prev + 1)
+            }}
+            >
+                Next Page
+            </button>
+        </div>
+    )
+
+    function routeToPage() {
+        routeToSearchParams(pathname, { term: searchTerm, page: undefined })
+    }
+}
+```

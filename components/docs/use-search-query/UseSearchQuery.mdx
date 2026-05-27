@@ -1,0 +1,25 @@
+# useSearchQuery
+
+<br/>
+
+The core hook of use-search-query is useSearchQuery. All other functions and utility hooks are contained within this primary hook.
+It provides two primary functions: routeToSearchParams and setSearchParams.
+
+<br/>
+
+
+```tsx
+import { useSearchQuery } from 'use-search-query'
+
+
+export default function Page() {
+
+    const { routeToSearchParams, setSearchParams } = useSearchQuery()
+
+    return (
+        <div>
+            ...page content
+        </div>
+    )
+}
+```
