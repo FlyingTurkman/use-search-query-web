@@ -139,18 +139,36 @@ export default function LayoutSidebar() {
                     <SidebarGroupContent>
                         <SidebarMenu>
                             <SidebarMenuItem>
-                                <SidebarMenuButton>
-                                    Basic usage
+                                <SidebarMenuButton
+                                asChild
+                                >
+                                    <Link
+                                    href={`/${version?.path}/guides/basic-usage`}
+                                    >
+                                        Basic usage
+                                    </Link>
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
                             <SidebarMenuItem>
-                                <SidebarMenuButton>
-                                    With form
+                                <SidebarMenuButton
+                                asChild
+                                >
+                                    <Link
+                                    href={`/${version?.path}/guides/with-form`}
+                                    >
+                                        With form
+                                    </Link>
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
                             <SidebarMenuItem>
-                                <SidebarMenuButton>
-                                    Use as filter
+                                <SidebarMenuButton
+                                asChild
+                                >
+                                    <Link
+                                    href={`/${version?.path}/guides/use-as-filter`}
+                                    >
+                                        Use as filter
+                                    </Link>
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
                         </SidebarMenu>
